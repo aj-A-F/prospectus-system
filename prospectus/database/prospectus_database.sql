@@ -1,35 +1,18 @@
--- =========================================================
--- BSIT PROSPECTUS DATABASE — Aurora State College of Technology
--- Curriculum based on CMO No. 25, s2015
--- Engine: MySQL 5.7+ / MariaDB (InnoDB, utf8mb4)
--- =========================================================
-
 CREATE DATABASE IF NOT EXISTS ascot_prospectus
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ascot_prospectus;
 
--- ---------------------------------------------------------
--- 1. STUDENTS
--- One row per enrollee. `specialization` stays NULL until the
--- ACT milestone (end of 2nd year) is completed.
--- ---------------------------------------------------------
+
 CREATE TABLE students (
-  student_id      VARCHAR(20)  NOT NULL PRIMARY KEY,      -- school-issued student number
+  student_id      VARCHAR(20)  NOT NULL PRIMARY KEY,     
   full_name       VARCHAR(150) NOT NULL,
   block           VARCHAR(20)  NOT NULL DEFAULT 'ACT 2C',
   email           VARCHAR(150) UNIQUE,
-  password_hash   VARCHAR(255) NOT NULL,                  -- store bcrypt/password_hash(), never plain text
-  specialization  ENUM('DD','AP') NULL,                   -- Digital Design / Application Programming
+  password_hash   VARCHAR(255) NOT NULL,                  
+  specialization  ENUM('DD','AP') NULL,                   
   created_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------
--- 2. COURSES
--- The full course catalog for both specializations. Shared
--- courses (all of Year 1–2, plus Year 3–4 courses that are
--- identical across both tracks) use track = 'COMMON'. Only
--- the IT elective slots differ, tagged 'DD' or 'AP'.
--- ---------------------------------------------------------
 CREATE TABLE courses (
   course_code     VARCHAR(20)  NOT NULL PRIMARY KEY,
   title           VARCHAR(150) NOT NULL,
@@ -41,11 +24,6 @@ CREATE TABLE courses (
   FOREIGN KEY (prerequisite) REFERENCES courses(course_code)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------
--- 3. GRADES
--- One row per student per course. `grade` stores the PH
--- numeric scale (1.00 best – 5.00 fail) plus INC/DRP.
--- ---------------------------------------------------------
 CREATE TABLE grades (
   id              INT AUTO_INCREMENT PRIMARY KEY,
   student_id      VARCHAR(20) NOT NULL,
@@ -57,25 +35,15 @@ CREATE TABLE grades (
   FOREIGN KEY (course_code) REFERENCES courses(course_code) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------
--- 4. ACT MILESTONE
--- The gate after 2nd year: proof of ACT completion (2 files)
--- plus the chosen specialization. One row per student.
--- ---------------------------------------------------------
 CREATE TABLE milestones (
   student_id        VARCHAR(20) NOT NULL PRIMARY KEY,
-  certificate_path  VARCHAR(255) NOT NULL,   -- uploaded ACT graduation certificate
-  award_path        VARCHAR(255) NOT NULL,   -- uploaded award / certification proof
+  certificate_path  VARCHAR(255) NOT NULL,   
+  award_path        VARCHAR(255) NOT NULL,   
   specialization    ENUM('DD','AP') NOT NULL,
   completed_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- =========================================================
--- SEED: COURSE CATALOG
--- =========================================================
-
--- Year 1, 1st Semester
 INSERT INTO courses (course_code,title,units,year_level,term,track,prerequisite) VALUES
 ('CC100','Introduction to Computing',3,1,'1st Semester','COMMON',NULL),
 ('CC101','Programming 1',3,1,'1st Semester','COMMON',NULL),
@@ -173,11 +141,6 @@ INSERT INTO courses (course_code,title,units,year_level,term,track,prerequisite)
 INSERT INTO courses (course_code,title,units,year_level,term,track,prerequisite) VALUES
 ('Prac101','Practicum',6,4,'2nd Semester','COMMON',NULL);
 
--- =========================================================
--- HELPER VIEWS
--- =========================================================
-
--- Per-student GWA (numeric grades only; INC/DRP excluded from the average)
 CREATE VIEW student_gwa AS
 SELECT
   g.student_id,
@@ -187,7 +150,6 @@ JOIN courses c ON c.course_code = g.course_code
 WHERE g.grade REGEXP '^[0-9]+\\.[0-9]+$'
 GROUP BY g.student_id;
 
--- Whether a student has finished every Year 1–2 course (grade recorded, not blank)
 CREATE VIEW year2_completion AS
 SELECT
   s.student_id,
@@ -198,22 +160,3 @@ FROM students s
 JOIN courses c ON c.year_level IN (1,2) AND c.track='COMMON'
 LEFT JOIN grades g ON g.student_id = s.student_id AND g.course_code = c.course_code
 GROUP BY s.student_id;
-
--- =========================================================
--- EXAMPLE QUERIES
--- =========================================================
--- Record a grade (insert or update):
---   INSERT INTO grades (student_id, course_code, grade) VALUES ('2024-00123','CC100','1.75')
---   ON DUPLICATE KEY UPDATE grade = VALUES(grade);
---
--- Complete the ACT milestone:
---   UPDATE students SET specialization = 'DD' WHERE student_id = '2024-00123';
---   INSERT INTO milestones (student_id, certificate_path, award_path, specialization)
---   VALUES ('2024-00123', '/uploads/2024-00123_cert.jpg', '/uploads/2024-00123_award.jpg', 'DD');
---
--- Get a student's full prospectus (grades + course info):
---   SELECT c.year_level, c.term, c.course_code, c.title, c.units, g.grade
---   FROM courses c
---   LEFT JOIN grades g ON g.course_code = c.course_code AND g.student_id = '2024-00123'
---   WHERE c.track = 'COMMON' OR c.track = (SELECT specialization FROM students WHERE student_id='2024-00123')
---   ORDER BY c.year_level, c.term;
