@@ -1,6 +1,5 @@
 <?php
-// Page sends: { student_id, password }
-// Page expects: { student: { student_id, specialization } }
+
 require __DIR__ . '/common.php';
 post_only();
 
