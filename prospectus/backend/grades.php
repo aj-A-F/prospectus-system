@@ -1,33 +1,30 @@
 <?php
-require_once __DIR__ . "/../config.php";
+// Page sends: { student_id, course_code, grade }   (an empty grade removes it)
+require __DIR__ . '/common.php';
+post_only();
+$id = signed_in_student();
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $student_id = $_GET['student_id'] ?? '';
-    $stmt = $pdo->prepare("SELECT course_code, grade FROM grades WHERE student_id = ?");
-    $stmt->execute([$student_id]);
-    echo json_encode($stmt->fetchAll());
-    exit;
+$in    = json_input();
+$code  = trim($in['course_code'] ?? '');
+$grade = strtoupper(trim($in['grade'] ?? ''));
+
+$validGrades = ['1.00','1.25','1.50','1.75','2.00','2.25','2.50','2.75','3.00','4.00','5.00','INC','DRP'];
+
+if (!preg_match('/^[A-Za-z0-9]{2,20}$/', $code)) fail('Invalid course code.');
+
+if ($grade === '') {
+    $stmt = db()->prepare('DELETE FROM grades WHERE student_id = ? AND course_code = ?');
+    $stmt->execute([$id, $code]);
+    send(['ok' => true]);
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $in = json_input();
-    $student_id  = $in['student_id']  ?? '';
-    $course_code = $in['course_code'] ?? '';
-    $grade       = $in['grade']       ?? '';
+if (!in_array($grade, $validGrades, true)) fail('Invalid grade.');
 
-    $valid = ["1.00","1.25","1.50","1.75","2.00","2.25","2.50","2.75","3.00","4.00","5.00","INC","DRP"];
-    if (!$student_id || !$course_code || !in_array($grade, $valid)) {
-        http_response_code(400);
-        echo json_encode(["error" => "student_id, course_code, and a valid grade are required"]);
-        exit;
-    }
+// Insert the grade, or update it if this course already has one.
+$stmt = db()->prepare(
+    'INSERT INTO grades (student_id, course_code, grade) VALUES (?, ?, ?)
+     ON DUPLICATE KEY UPDATE grade = VALUES(grade)'
+);
+$stmt->execute([$id, $code, $grade]);
 
-    $stmt = $pdo->prepare("INSERT INTO grades (student_id, course_code, grade) VALUES (?, ?, ?)
-                            ON DUPLICATE KEY UPDATE grade = VALUES(grade)");
-    $stmt->execute([$student_id, $course_code, $grade]);
-    echo json_encode(["success" => true]);
-    exit;
-}
-
-http_response_code(405);
-echo json_encode(["error" => "Method not allowed"]);
+send(['ok' => true]);
