@@ -41,15 +41,19 @@ header h1{font-size:19px;}
 .gwa{font-size:14px;color:var(--muted);}
 .gwa b{color:var(--text);}
 .table-scroll{overflow-x:auto;border:1px solid var(--border);border-top:none;}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:480px;}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px;}
 th{text-align:left;font-size:13px;color:var(--muted);background:var(--light);padding:7px 12px;border-bottom:1px solid var(--border);}
 td{padding:7px 12px;border-bottom:1px solid #eee;}
 tr:last-child td{border-bottom:none;}
 .code{width:110px;color:var(--muted);white-space:nowrap;}
 .units{width:70px;text-align:center;}
+.prereq{width:170px;color:var(--muted);font-size:13px;}
+.prereq.warn{color:var(--fail);}
 .grade-col{width:110px;}
 
 input.grade{width:72px;padding:4px 6px;font:inherit;text-align:center;border:1px solid #aaa;}
+input.grade:disabled{background:var(--light);color:#999;cursor:not-allowed;}
+input.grade.stale{border-color:var(--fail);background:#fdf3f2;color:var(--fail);}
 input.grade.pass{border-color:var(--pass);color:var(--pass);font-weight:600;}
 input.grade.fail{border-color:var(--fail);color:var(--fail);font-weight:600;background:#fdf3f2;}
 .grade-note{font-size:13px;color:var(--muted);margin:0 0 12px;}
@@ -86,6 +90,19 @@ input.grade.fail{border-color:var(--fail);color:var(--fail);font-weight:600;back
 .facts dd{margin:0;}
 .proofs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
 .proofs img{width:96px;height:96px;object-fit:cover;border:1px solid var(--border);}
+.notice{border:1px solid var(--border);background:var(--light);padding:10px 12px;margin:14px 0 0;font-size:14px;}
+.notice.approved{border-color:var(--pass);}
+.notice.rejected{border-color:var(--fail);background:#fdf3f2;}
+.status.rejected{color:var(--fail);}
+.proofs a{font-size:14px;color:var(--maroon);}
+.dean-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 12px;}
+.dean-head h2{font-size:18px;}
+.dean-head button{background:none;border:1px solid var(--border);color:var(--muted);padding:4px 10px;font-size:13px;}
+.request{border:1px solid var(--border);padding:12px 16px;margin-bottom:12px;}
+.review{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.remarks{flex:1 1 240px;padding:7px 9px;font:inherit;border:1px solid #aaa;}
+.reject{background:#fff;color:var(--fail);border:1px solid var(--fail);padding:8px 18px;font-size:14px;}
+.reject:hover{background:#fdf3f2;}
 .sub-heading{font-size:17px;margin:24px 0 12px;}
 
 .auth-wrap{max-width:380px;margin:36px auto;padding:0 16px;}
@@ -120,63 +137,64 @@ const CURRICULUM = {
     {c:"GE1",t:"Understanding the Self",u:3},{c:"GE4",t:"Mathematics in the Modern World",u:3},
     {c:"PE1",t:"Self-Testing Activities",u:2},{c:"NSTP100",t:"National Service Training Program 1",u:3},
   ], sem2:[
-    {c:"CC102",t:"Programming 2",u:3},{c:"ITSYS101",t:"Introduction to IT Systems",u:3},
-    {c:"CC103",t:"Data Structures and Algorithms",u:3},{c:"GE2",t:"Readings in Philippine History",u:3},
+    {c:"CC102",t:"Programming 2",u:3,p:["CC101"]},{c:"ITSYS101",t:"Introduction to IT Systems",u:3,p:["CC100"]},
+    {c:"CC103",t:"Data Structures and Algorithms",u:3,p:["CC101"]},{c:"GE2",t:"Readings in Philippine History",u:3},
     {c:"GE6",t:"Art Appreciation",u:3},{c:"GE3",t:"The Contemporary World",u:3},
     {c:"GE10",t:"Kontekswalisadong Komunikasyon sa Filipino",u:3},{c:"PE2",t:"Rhythmic Activities",u:2},
     {c:"NSTP101",t:"National Service Training Program 2",u:3},
   ]},
   year2:{ sem1:[
-    {c:"NET101",t:"Networking 1",u:3},{c:"DP101",t:"Desktop Publishing",u:3},
-    {c:"ITSYS102",t:"Web and Multimedia Systems",u:3},{c:"CC104",t:"Information Management",u:3},
+    {c:"NET101",t:"Networking 1",u:3,p:["CC100"]},{c:"DP101",t:"Desktop Publishing",u:3,p:["CC100","CC102"]},
+    {c:"ITSYS102",t:"Web and Multimedia Systems",u:3,p:["ITSYS101"]},{c:"CC104",t:"Information Management",u:3,p:["CC103"]},
     {c:"GE8",t:"Ethics",u:3},{c:"GE7",t:"Science, Technology & Society",u:3},
     {c:"GE9",t:"Life and Works of Rizal",u:3},{c:"PE3",t:"Individual and Dual Sports",u:2},
   ], sem2:[
-    {c:"CC105",t:"Application Developments and Emerging Technologies",u:3},{c:"MS101",t:"Discrete Mathematics",u:3},
-    {c:"NET102",t:"Networking 2",u:3},{c:"VD100",t:"Introduction to Visual Design",u:3},
-    {c:"HCI101",t:"Introduction to Human Computer Interaction",u:3},{c:"GE11",t:"Filipino sa Iba't-Ibang Disiplina",u:3},
+    {c:"CC105",t:"Application Developments and Emerging Technologies",u:3,p:["CC102"]},{c:"MS101",t:"Discrete Mathematics",u:3,p:["GE4"]},
+    {c:"NET102",t:"Networking 2",u:3,p:["NET101"]},{c:"VD100",t:"Introduction to Visual Design",u:3,p:["DP101"]},
+    {c:"HCI101",t:"Introduction to Human Computer Interaction",u:3,p:["CC102"]},{c:"GE11",t:"Filipino sa Iba't-Ibang Disiplina",u:3},
     {c:"GE14",t:"Philippine Popular Culture",u:3},{c:"PE4",t:"Team Sports",u:2},
   ]},
 };
 const SPECIALIZATIONS = {
   DD:{ label:"Digital Design", blurb:"Video, sound and image production, and 3D/organic modeling electives.",
-    year3:{ sem1:[{c:"IAS101",t:"Information Assurance and Security",u:3},{c:"MS102",t:"Quantitative Methods",u:3},
-      {c:"ITTrends100",t:"Current Trends in IT",u:3},{c:"SA101",t:"System Administration and Maintenance",u:3},
-      {c:"ITElec1A",t:"Fundamentals of Video Production",u:3},{c:"MST100",t:"Mathematics and Statistics for IT",u:3},
+    year3:{ sem1:[{c:"IAS101",t:"Information Assurance and Security",u:3,p:["CC100"]},{c:"MS102",t:"Quantitative Methods",u:3,p:["CC100"]},
+      {c:"ITTrends100",t:"Current Trends in IT",u:3},{c:"SA101",t:"System Administration and Maintenance",u:3,p:["ITSYS102"]},
+      {c:"ITElec1A",t:"Fundamentals of Video Production",u:3,p:["CONSENT"]},{c:"MST100",t:"Mathematics and Statistics for IT",u:3,p:["MS101"]},
       {c:"VD101",t:"Reading Visual Arts",u:3}],
-      sem2:[{c:"IPT101",t:"Integrative Programming Technologies",u:3},{c:"PT101",t:"Platform Technologies",u:3},
-      {c:"PROG3",t:"Object Oriented Programming",u:3},{c:"TECH101",t:"Technical and Professional Communications",u:3},
-      {c:"ITBusi101",t:"IT Business Ventures",u:3},{c:"GE17",t:"People and the Earth's Ecosystem",u:3},
-      {c:"ITElec2A",t:"Fundamentals of Digital Sound Production",u:3},{c:"ITElec3A",t:"Video Processing",u:3}]},
-    summer:[{c:"MS103",t:"Big Data",u:3},{c:"CAP101",t:"Capstone Project and Research 1",u:3}],
-    year4:{ sem1:[{c:"CAP102",t:"Capstone Project and Research 2",u:3},{c:"SP101",t:"Social and Professional Issues in IT",u:3},
-      {c:"ITElec4A",t:"Image Processing",u:3},{c:"ITElec5A",t:"Organic Modeling",u:3},
-      {c:"IAS102",t:"Cybersecurity",u:3},{c:"ITEngl100",t:"English for IT",u:3}],
-      sem2:[{c:"Prac101",t:"Practicum",u:6}]},
+      sem2:[{c:"IPT101",t:"Integrative Programming Technologies",u:3,p:["CC100"]},{c:"PT101",t:"Platform Technologies",u:3,p:["CC100","CC103"]},
+      {c:"PROG3",t:"Object Oriented Programming",u:3,p:["CC102"]},{c:"TECH101",t:"Technical and Professional Communications",u:3,p:["GE5"]},
+      {c:"ITBusi101",t:"IT Business Ventures",u:3,p:["CC105"]},{c:"GE17",t:"People and the Earth's Ecosystem",u:3},
+      {c:"ITElec2A",t:"Fundamentals of Digital Sound Production",u:3,p:["CONSENT"]},{c:"ITElec3A",t:"Video Processing",u:3,p:["CONSENT"]}]},
+    summer:[{c:"MS103",t:"Big Data",u:3,p:["MS102"]},{c:"CAP101",t:"Capstone Project and Research 1",u:3,p:["80%"]}],
+    year4:{ sem1:[{c:"CAP102",t:"Capstone Project and Research 2",u:3,p:["CAP101"]},{c:"SP101",t:"Social and Professional Issues in IT",u:3,p:["GE8"]},
+      {c:"ITElec4A",t:"Image Processing",u:3,p:["CONSENT"]},{c:"ITElec5A",t:"Organic Modeling",u:3,p:["CONSENT"]},
+      {c:"IAS102",t:"Cybersecurity",u:3,p:["IAS101"]},{c:"ITEngl100",t:"English for IT",u:3,p:["TECH101"]}],
+      sem2:[{c:"Prac101",t:"Practicum",u:6,p:["ALL"]}]},
   },
   AP:{ label:"Application Programming", blurb:"Agile methods, open-source, web systems, mobile computing and game development electives.",
-    year3:{ sem1:[{c:"IAS101",t:"Information Assurance and Security",u:3},{c:"MS102",t:"Quantitative Methods",u:3},
-      {c:"ITTrends100",t:"Current Trends in IT",u:3},{c:"SA101",t:"System Administration and Maintenance",u:3},
-      {c:"ITElec1",t:"Agile Programming",u:3},{c:"MST100",t:"Mathematics and Statistics for IT",u:3},
+    year3:{ sem1:[{c:"IAS101",t:"Information Assurance and Security",u:3,p:["CC100"]},{c:"MS102",t:"Quantitative Methods",u:3,p:["CC100"]},
+      {c:"ITTrends100",t:"Current Trends in IT",u:3},{c:"SA101",t:"System Administration and Maintenance",u:3,p:["ITSYS102"]},
+      {c:"ITElec1",t:"Agile Programming",u:3,p:["CONSENT"]},{c:"MST100",t:"Mathematics and Statistics for IT",u:3,p:["MS101"]},
       {c:"VD101",t:"Reading Visual Arts",u:3}],
-      sem2:[{c:"IPT101",t:"Integrative Programming Technologies",u:3},{c:"PT101",t:"Platform Technologies",u:3},
-      {c:"PROG3",t:"Object Oriented Programming",u:3},{c:"TECH101",t:"Technical and Professional Communications",u:3},
-      {c:"ITBusi101",t:"IT Business Ventures",u:3},{c:"GE17",t:"People and the Earth's Ecosystem",u:3},
-      {c:"ITElec2",t:"Open-Source Computing",u:3},{c:"ITElec3",t:"Web Systems and Technologies",u:3}]},
-    summer:[{c:"MS103",t:"Big Data",u:3},{c:"CAP101",t:"Capstone Project and Research 1",u:3}],
-    year4:{ sem1:[{c:"CAP102",t:"Capstone Project and Research 2",u:3},{c:"SP101",t:"Social and Professional Issues in IT",u:3},
-      {c:"ITElec4",t:"Mobile and Wireless Computing",u:3},{c:"ITElec5",t:"Game Development",u:3},
-      {c:"IAS102",t:"Cybersecurity",u:3},{c:"ITEngl100",t:"English for IT",u:3}],
-      sem2:[{c:"Prac101",t:"Practicum",u:6}]},
+      sem2:[{c:"IPT101",t:"Integrative Programming Technologies",u:3,p:["CC100"]},{c:"PT101",t:"Platform Technologies",u:3,p:["CC100","CC103"]},
+      {c:"PROG3",t:"Object Oriented Programming",u:3,p:["CC102"]},{c:"TECH101",t:"Technical and Professional Communications",u:3,p:["GE5"]},
+      {c:"ITBusi101",t:"IT Business Ventures",u:3,p:["CC105"]},{c:"GE17",t:"People and the Earth's Ecosystem",u:3},
+      {c:"ITElec2",t:"Open-Source Computing",u:3,p:["CONSENT"]},{c:"ITElec3",t:"Web Systems and Technologies",u:3,p:["CONSENT"]}]},
+    summer:[{c:"MS103",t:"Big Data",u:3,p:["MS102"]},{c:"CAP101",t:"Capstone Project and Research 1",u:3,p:["80%"]}],
+    year4:{ sem1:[{c:"CAP102",t:"Capstone Project and Research 2",u:3,p:["CAP101"]},{c:"SP101",t:"Social and Professional Issues in IT",u:3,p:["GE8"]},
+      {c:"ITElec4",t:"Mobile and Wireless Computing",u:3,p:["CONSENT"]},{c:"ITElec5",t:"Game Development",u:3,p:["CONSENT"]},
+      {c:"IAS102",t:"Cybersecurity",u:3,p:["IAS101"]},{c:"ITEngl100",t:"English for IT",u:3,p:["TECH101"]}],
+      sem2:[{c:"Prac101",t:"Practicum",u:6,p:["ALL"]}]},
   }
 };
 
 const state = {
-  grades: {},            // { "CC100": "1.50", ... }
-  specialization: null,  // "DD" or "AP"
-  milestonePaths: null,  // saved certificate and award files
+  role: "student",
+  grades: {},
+  specialization: null,
+  milestonePaths: null,
   pendingFiles: { cert: null, award: null },
-  current: "year1"       // the tab being shown
+  current: "year1"
 };
 const session = { studentId: store("ascot_last_student") || "" };
 
@@ -203,7 +221,7 @@ function renderLogin(mode="login", error=""){
     <form class="auth-card" onsubmit="return false">
       <h2>${registering ? "Create student account" : "Student sign in"}</h2>
       ${error ? `<div class="auth-error">${error}</div>` : ""}
-      <div class="field"><label for="a-id">Student number</label><input id="a-id" value="${session.studentId}" autocomplete="username"></div>
+      <div class="field"><label for="a-id">${registering ? "Student number" : "Student number"}</label><input id="a-id" value="${session.studentId}" autocomplete="username"></div>
       ${registering ? `
         <div class="field"><label for="a-name">Full name</label><input id="a-name" autocomplete="name"></div>
         <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email"></div>
@@ -228,60 +246,102 @@ function renderLogin(mode="login", error=""){
           block: $("a-block").value.trim()
         });
       }
-      
       const data = await post("login.php", { student_id, password });
       session.studentId = data.student.student_id;
       state.specialization = data.student.specialization;
       store("ascot_last_student", session.studentId);
       await loadProspectus();
-      renderApp();
+      showHome();
     }catch(err){ renderLogin(mode, err.message); }
   };
 }
 
 function logout(){
-  post("logout.php", {}).catch(() => {});   // end the server session
+  post("logout.php", {}).catch(() => {});
   session.studentId = "";
+  state.role = "student";
+  state.pendingFiles = { cert: null, award: null };
   store("ascot_last_student", null);
   renderLogin();
 }
 
 async function loadProspectus(){
   const data = await api(`prospectus.php?student_id=${encodeURIComponent(session.studentId)}`);
+  state.role = data.student.role || "student";
   state.specialization = data.student.specialization;
   state.milestonePaths = data.milestone;
   state.grades = {};
   data.courses.forEach(c => { if(c.grade) state.grades[c.course_code] = c.grade; });
 }
 
-const spec = () => SPECIALIZATIONS[state.specialization];       
+const spec = () => SPECIALIZATIONS[state.specialization];
 const allGraded = list => list.every(course => state.grades[course.c]);
 
 function year2Done(){
   const y1 = CURRICULUM.year1, y2 = CURRICULUM.year2;
   return allGraded([...y1.sem1, ...y1.sem2, ...y2.sem1, ...y2.sem2]);
 }
-function milestoneDone(){ return !!(state.milestonePaths && state.specialization); }
+const milestoneStatus = () => state.milestonePaths ? "submitted" : "none";
+function milestoneDone(){ return !!state.specialization && milestoneStatus() === "submitted"; }
 function year3Unlocked(){ return year2Done() && milestoneDone(); }
 function year3Done(){ const s = spec(); return !!s && allGraded([...s.year3.sem1, ...s.year3.sem2, ...s.summer]); }
 function year4Unlocked(){ return year3Unlocked() && year3Done(); }
+function year4Done(){ const s = spec(); return !!s && allGraded([...s.year4.sem1, ...s.year4.sem2]); }
+function summaryUnlocked(){ return year4Unlocked() && year4Done(); }
 
 function gwa(list){
   let units = 0, points = 0;
   list.forEach(course => {
-    const grade = parseFloat(state.grades[course.c]);   // INC / DRP become NaN and are skipped
+    const grade = parseFloat(state.grades[course.c]);
     if(!isNaN(grade)){ units += course.u; points += grade * course.u; }
   });
   return units ? (points / units).toFixed(2) : "—";
 }
 
+const PREREQ_NOTES = { CONSENT:"Adviser's consent", "80%":"Pass 80% of previous subjects", ALL:"Pass all required subjects" };
+const isPassed = grade => !!grade && !isNaN(parseFloat(grade)) && !FAIL_GRADES.includes(grade);
+const prereqText = course => (course.p || []).map(rule => PREREQ_NOTES[rule] || rule).join(" & ") || "None";
+
+function coursesBefore(rule){
+  const s = spec(), y1 = CURRICULUM.year1, y2 = CURRICULUM.year2;
+  const list = [...y1.sem1, ...y1.sem2, ...y2.sem1, ...y2.sem2];
+  if(!s) return list;
+  list.push(...s.year3.sem1, ...s.year3.sem2, ...s.summer.filter(c => c.c !== "CAP101"));
+  if(rule === "ALL") list.push(...s.year4.sem1);
+  return list;
+}
+
+function missingPrereqs(course){
+  const missing = [];
+  (course.p || []).forEach(rule => {
+    if(rule === "CONSENT") return;
+    if(rule === "80%"){
+      const list = coursesBefore(rule);
+      if(list.filter(c => isPassed(state.grades[c.c])).length < list.length * 0.8) missing.push("80% of the previous subjects");
+    }else if(rule === "ALL"){
+      if(!coursesBefore(rule).every(c => isPassed(state.grades[c.c]))) missing.push("all required subjects");
+    }else if(!isPassed(state.grades[rule])){
+      missing.push(rule);
+    }
+  });
+  return missing;
+}
+
+function findCourse(code){
+  const list = Object.values(CURRICULUM).flatMap(y => [...y.sem1, ...y.sem2]);
+  const sp = spec();
+  if(sp) list.push(...sp.year3.sem1, ...sp.year3.sem2, ...sp.summer, ...sp.year4.sem1, ...sp.year4.sem2);
+  return list.find(c => c.c === code);
+}
+
 const TABS = [
-  { id:"year1", label:"Year 1" }, { id:"year2", label:"Year 2" }, { id:"milestone", label:"Milestone" },
+  { id:"year1", label:"Year 1" }, { id:"year2", label:"Year 2" }, { id:"milestone", label:"ACT Requirements" },
   { id:"year3", label:"Year 3" }, { id:"year4", label:"Year 4" }, { id:"summary", label:"Summary" }
 ];
 function isLocked(id){
   if(id === "milestone") return !year2Done();
-  if(id === "year3" || id === "summary") return !year3Unlocked();
+  if(id === "year3") return !year3Unlocked();
+  if(id === "summary") return !summaryUnlocked();
   if(id === "year4") return !year4Unlocked();
   return false;
 }
@@ -300,19 +360,26 @@ function renderStepper(){
   });
 }
 
-function gradeBox(code){
+function gradeBox(course){
+  const code = course.c;
   const grade = state.grades[code] || "";
-  const css = grade ? (FAIL_GRADES.includes(grade) ? "fail" : "pass") : "";
+  const missing = missingPrereqs(course);
+  const locked = missing.length > 0 && !grade;
+  const stale  = missing.length > 0 && !!grade;
+  const css = stale ? "stale" : grade ? (FAIL_GRADES.includes(grade) ? "fail" : "pass") : "";
+  const hint = locked ? `Locked. Pass ${missing.join(" and ")} first.`
+             : stale  ? `Pre-requisite not passed (${missing.join(" and ")}). Clear this grade.`
+             : `Grade for ${code}`;
   return `<input type="text" class="grade ${css}" data-code="${code}" value="${grade}" maxlength="4"
-    inputmode="decimal" autocomplete="off" placeholder="—" aria-label="Grade for ${code}">`;
+    inputmode="decimal" autocomplete="off" placeholder="—" title="${hint}" aria-label="${hint}" ${locked ? "disabled" : ""}>`;
 }
 
 function semTable(title, list){
-  const rows = list.map(c => `<tr><td class="code">${c.c}</td><td>${c.t}</td><td class="units">${c.u}</td><td>${gradeBox(c.c)}</td></tr>`).join("");
+  const rows = list.map(c => `<tr><td class="code">${c.c}</td><td>${c.t}</td><td class="units">${c.u}</td><td class="prereq ${state.grades[c.c] && missingPrereqs(c).length ? "warn" : ""}">${prereqText(c)}${state.grades[c.c] && missingPrereqs(c).length ? " (not passed)" : ""}</td><td>${gradeBox(c)}</td></tr>`).join("");
   return `<section class="sem">
     <div class="sem-head"><h3>${title}</h3><span class="gwa">GWA: <b>${gwa(list)}</b></span></div>
     <div class="table-scroll"><table>
-      <thead><tr><th>Course Code</th><th>Course Title</th><th class="units">Units</th><th class="grade-col">Grade</th></tr></thead>
+      <thead><tr><th>Course Code</th><th>Course Title</th><th class="units">Units</th><th class="prereq">Pre-requisite</th><th class="grade-col">Grade</th></tr></thead>
       <tbody>${rows}</tbody></table></div></section>`;
 }
 
@@ -321,14 +388,14 @@ function cleanGrade(text){
   if(value === "") return "";
   if(value === "INC" || value === "DRP") return value;
   if(!/^\d(\.\d{1,2})?$/.test(value)) return null;
-  const grade = parseFloat(value).toFixed(2);       // "1.5" becomes "1.50"
+  const grade = parseFloat(value).toFixed(2);
   return VALID_GRADES.includes(grade) ? grade : null;
 }
 
 const showMessage = text => { if($("grade-msg")) $("grade-msg").textContent = text; };
-const gradeInputs = () => [...document.querySelectorAll(".panel.active input.grade")];
+const gradeInputs = () => [...document.querySelectorAll(".panel.active input.grade:not(:disabled)")];
 
-let moveBy = 0;   // +1 or -1 when the student moves with Enter, Tab or Shift+Tab
+let moveBy = 0;
 
 function bindGradeInputs(box){
   box.querySelectorAll("input.grade").forEach(input => {
@@ -350,13 +417,21 @@ async function saveGrade(input){
   const code = input.dataset.code;
   const oldGrade = state.grades[code] || "";
   const newGrade = cleanGrade(input.value);
-  const position = gradeInputs().indexOf(input);
   const step = moveBy; moveBy = 0;
+  const nextCode = step ? gradeInputs()[gradeInputs().indexOf(input) + step]?.dataset.code : null;
 
   if(newGrade === null){
     showMessage(`"${input.value}" is not a valid grade for ${code}. Use 1.00 to 3.00 in 0.25 steps, 4.00, 5.00, INC or DRP.`);
     input.value = oldGrade;
     return;
+  }
+  if(newGrade && newGrade !== oldGrade){
+    const missing = missingPrereqs(findCourse(code));
+    if(missing.length){
+      showMessage(`Pass ${missing.join(" and ")} before entering a grade for ${code}.`);
+      input.value = oldGrade;
+      return;
+    }
   }
   if(newGrade === oldGrade){ input.value = newGrade; return; }
 
@@ -370,8 +445,8 @@ async function saveGrade(input){
   }
 
   renderPanels(); renderStepper();
-  const next = gradeInputs()[position + step];      // keep the cursor moving down the list
-  if(step && next){ next.focus(); next.select(); }
+  const next = nextCode && document.querySelector(`.panel.active input.grade[data-code="${nextCode}"]`);
+  if(next){ next.focus(); next.select(); }
 }
 
 function yearPanel(id, tables, lists, buttonText, nextId){
@@ -385,14 +460,22 @@ function yearPanel(id, tables, lists, buttonText, nextId){
   return div;
 }
 
+const esc = text => String(text ?? "").replace(/[&<>"]/g, ch => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[ch]));
+const isImage = path => /\.(jpe?g|png|gif|webp)$/i.test(path);
+
+function proofView(path, label){
+  const url = "backend/" + esc(path);
+  return isImage(path)
+    ? `<a href="${url}" target="_blank"><img src="${url}" alt="${label}"></a>`
+    : `<a href="${url}" target="_blank">${label} (PDF)</a>`;
+}
+
 function fileSlot(key, label){
   const file = state.pendingFiles[key];
-  const saved = state.milestonePaths && `backend/${key === "cert" ? state.milestonePaths.certificate_path : state.milestonePaths.award_path}`;
-  const src = file ? URL.createObjectURL(file) : saved;
-  const filled = !!file || !!state.milestonePaths;
-  return `<div class="upload-slot ${filled ? "filled" : ""}" id="slot-${key}">
-    ${filled && src ? `<img src="${src}" alt="${label}">` : ""}
-    <div><b>${label}${filled ? " (attached)" : ""}</b><span class="sub">${filled ? "Click to replace file" : "Click to choose a file"}</span></div>
+  const picture = file && file.type.startsWith("image/");
+  return `<div class="upload-slot ${file ? "filled" : ""}" id="slot-${key}">
+    ${picture ? `<img src="${URL.createObjectURL(file)}" alt="${label}">` : ""}
+    <div><b>${label}${file ? " (attached)" : ""}</b><span class="sub">${file ? esc(file.name) : "Click to choose a file"}</span></div>
     <input type="file" accept="image/*,.pdf" id="input-${key}" style="display:none">
   </div>`;
 }
@@ -400,51 +483,72 @@ function fileSlot(key, label){
 function renderMilestonePanel(){
   const div = document.createElement("div");
   div.className = "panel" + (state.current === "milestone" ? " active" : "");
-  const done = milestoneDone();
-  const ready = done || (state.pendingFiles.cert && state.pendingFiles.award && state.specialization);
+  const status = milestoneStatus();
+  const m = state.milestonePaths;
+  const editable = status === "none";
+  const ready = state.pendingFiles.cert && state.pendingFiles.award && state.specialization;
+  const badge = { none:["wait","Required"], submitted:["done","Submitted"] }[status];
+
+  const notice = {
+    none: "",
+    submitted: `<div class="notice approved">Your documents were submitted. You can continue to Year 3.</div>`
+  }[status];
 
   const options = Object.entries(SPECIALIZATIONS).map(([key, s]) =>
     `<label class="spec-option ${state.specialization === key ? "selected" : ""}" data-spec="${key}">
       <input type="radio" name="spec" ${state.specialization === key ? "checked" : ""}>
       <div><b>${s.label}</b><span>${s.blurb}</span></div></label>`).join("");
 
+  const certificate = editable ? fileSlot("cert", "Certificate of ACT Graduation") : `<div class="proofs">${proofView(m.certificate_path, "Certificate of ACT Graduation")}</div>`;
+  const award = editable ? fileSlot("award", "Award / Certification Proof") : `<div class="proofs">${proofView(m.award_path, "Award / Certification Proof")}</div>`;
+  const track = editable
+    ? `<p class="hint">Select one track for Years 3 and 4.</p>${options}`
+    : `<p>${state.specialization ? SPECIALIZATIONS[state.specialization].label : "Not selected"}</p>`;
+  const button = editable
+    ? `<button class="primary" id="milestone-action" ${ready ? "" : "disabled"}>Submit</button>`
+    : `<button class="primary" id="milestone-action">Continue to Year 3</button>`;
+
   div.innerHTML = `<div class="box">
-    <h2>ACT Milestone <span class="status ${done ? "done" : "wait"}">${done ? "Complete" : "Required"}</span></h2>
+    <h2>ACT Requirements <span class="status ${badge[0]}">${badge[1]}</span></h2>
     <p class="lede">Years 1 and 2 are complete. To continue to Year 3, submit proof of your Associate in Computer Technology (ACT) completion and choose a specialization.</p>
-    <div class="req"><h4>1. ACT completion</h4><p class="hint">Certificate of ACT Graduation (photo or PDF).</p>${fileSlot("cert","Certificate of ACT Graduation")}</div>
-    <div class="req"><h4>2. Award or certification proof</h4><p class="hint">Microsoft, TESDA, or related certification (photo or PDF).</p>${fileSlot("award","Award / Certification Proof")}</div>
-    <div class="req"><h4>3. Specialization</h4><p class="hint">Select one track for Years 3 and 4.</p>${options}</div>
-    <div class="actions"><button class="primary" id="milestone-continue" ${ready ? "" : "disabled"}>${done ? "Continue to Year 3" : "Upload & Continue"}</button></div>
+    ${notice}
+    <div class="req"><h4>1. ACT completion</h4><p class="hint">Certificate of ACT Graduation (photo or PDF).</p>${certificate}</div>
+    <div class="req"><h4>2. Award or certification proof</h4><p class="hint">Microsoft, TESDA, or related certification (photo or PDF).</p>${award}</div>
+    <div class="req"><h4>3. Specialization</h4>${track}</div>
+    <div class="actions">${button}</div>
   </div>`;
 
-  ["cert","award"].forEach(key => {
-    const input = div.querySelector(`#input-${key}`);
-    div.querySelector(`#slot-${key}`).onclick = () => input.click();
-    input.onchange = e => { if(e.target.files[0]){ state.pendingFiles[key] = e.target.files[0]; renderPanels(); } };
-  });
+  const action = div.querySelector("#milestone-action");
 
-  div.querySelectorAll(".spec-option").forEach(option => {
-    option.onclick = e => { e.preventDefault(); state.specialization = option.dataset.spec; renderPanels(); };
-  });
-
-  const button = div.querySelector("#milestone-continue");
-  button.onclick = async () => {
-    if(done) return goTo("year3");
-    button.disabled = true; button.textContent = "Uploading...";
-    try{
-      const form = new FormData();
-      form.append("student_id", session.studentId);
-      form.append("specialization", state.specialization);
-      form.append("certificate", state.pendingFiles.cert);
-      form.append("award", state.pendingFiles.award);
-      const res = await api("milestone.php", { method:"POST", body: form });
-      state.milestonePaths = { certificate_path: res.certificate_path, award_path: res.award_path };
-      goTo("year3");
-    }catch(err){
-      alert("Upload failed: " + err.message);
-      button.disabled = false; button.textContent = "Upload & Continue";
-    }
-  };
+  if(editable){
+    ["cert","award"].forEach(key => {
+      const input = div.querySelector(`#input-${key}`);
+      div.querySelector(`#slot-${key}`).onclick = () => input.click();
+      input.onchange = e => { if(e.target.files[0]){ state.pendingFiles[key] = e.target.files[0]; renderPanels(); } };
+    });
+    div.querySelectorAll(".spec-option").forEach(option => {
+      option.onclick = e => { e.preventDefault(); state.specialization = option.dataset.spec; renderPanels(); };
+    });
+    action.onclick = async () => {
+      action.disabled = true; action.textContent = "Submitting...";
+      try{
+        const form = new FormData();
+        form.append("student_id", session.studentId);
+        form.append("specialization", state.specialization);
+        form.append("certificate", state.pendingFiles.cert);
+        form.append("award", state.pendingFiles.award);
+        const res = await api("milestone.php", { method:"POST", body: form });
+        state.milestonePaths = { certificate_path: res.certificate_path, award_path: res.award_path, status: "submitted", remarks: "" };
+        state.pendingFiles = { cert: null, award: null };
+        renderPanels(); renderStepper();
+      }catch(err){
+        alert("Upload failed: " + err.message);
+        action.disabled = false; action.textContent = "Submit";
+      }
+    };
+  }else{
+    action.onclick = () => goTo("year3");
+  }
   return div;
 }
 
@@ -457,10 +561,11 @@ function renderSummaryPanel(){
   if(s) courses.push(...s.year3.sem1, ...s.year3.sem2, ...s.summer, ...s.year4.sem1, ...s.year4.sem2);
 
   const graded = courses.filter(c => state.grades[c.c]).length;
-  const earnedUnits = courses.filter(c => state.grades[c.c] && !isNaN(parseFloat(state.grades[c.c])) && !FAIL_GRADES.includes(state.grades[c.c]))
+  const earnedUnits = courses.filter(c => isPassed(state.grades[c.c]))
                              .reduce((sum, c) => sum + c.u, 0);
   const totalUnits = courses.reduce((sum, c) => sum + c.u, 0);
-  const paths = state.milestonePaths;
+  const m = state.milestonePaths;
+  const statusLine = { none:"Not yet submitted.", submitted:"Submitted." }[milestoneStatus()];
 
   div.innerHTML = `
     <div class="box"><h3>Academic Standing</h3><dl class="facts">
@@ -468,9 +573,9 @@ function renderSummaryPanel(){
       <dt>Specialization</dt><dd>${s ? s.label : "Not selected"}</dd>
       <dt>Courses graded</dt><dd>${graded} of ${courses.length} (${courses.length - graded} remaining)</dd>
       <dt>Units earned</dt><dd>${earnedUnits} of ${totalUnits}</dd></dl></div>
-    <div class="box"><h3>ACT Milestone</h3>
-      <div>${milestoneDone() ? "Complete. Proof is on file and a specialization is selected." : "Not yet completed."}</div>
-      ${milestoneDone() ? `<div class="proofs"><img src="backend/${paths.certificate_path}" alt="Certificate of ACT Graduation"><img src="backend/${paths.award_path}" alt="Award or certification proof"></div>` : ""}</div>
+    <div class="box"><h3>ACT Requirements</h3>
+      <div>${statusLine}</div>
+      ${m ? `<div class="proofs">${proofView(m.certificate_path, "Certificate of ACT Graduation")}${proofView(m.award_path, "Award or certification proof")}</div>` : ""}</div>
     ${s ? `<h2 class="sub-heading">Third and Fourth Year</h2>
       ${semTable("Third Year · First Semester", s.year3.sem1)}
       ${semTable("Third Year · Second Semester", s.year3.sem2)}
@@ -487,30 +592,77 @@ function renderPanels(){
   const y1 = CURRICULUM.year1, y2 = CURRICULUM.year2;
 
   box.appendChild(yearPanel("year1", [["First Semester", y1.sem1], ["Second Semester", y1.sem2]], [y1.sem1, y1.sem2], "Continue to Year 2", "year2"));
-  box.appendChild(yearPanel("year2", [["First Semester", y2.sem1], ["Second Semester", y2.sem2]], [y2.sem1, y2.sem2], "Continue to Milestone", "milestone"));
+  box.appendChild(yearPanel("year2", [["First Semester", y2.sem1], ["Second Semester", y2.sem2]], [y2.sem1, y2.sem2], "Continue to ACT Requirements", "milestone"));
   box.appendChild(renderMilestonePanel());
 
   const s = spec();
   if(s){
-    // Year 3 includes the summer term, because Year 4 unlocks only when it is graded.
     box.appendChild(yearPanel("year3", [["First Semester", s.year3.sem1], ["Second Semester", s.year3.sem2], ["Summer", s.summer]],
       [s.year3.sem1, s.year3.sem2, s.summer], "Continue to Year 4", "year4"));
     box.appendChild(yearPanel("year4", [["First Semester", s.year4.sem1], ["Second Semester (Practicum)", s.year4.sem2]],
-      [], "View Summary", "summary"));
+      [s.year4.sem1, s.year4.sem2], "View Summary", "summary"));
   }
   box.appendChild(renderSummaryPanel());
 }
 
-function renderApp(){
-  $("app").innerHTML = `<header><div class="header-inner">
+function pageHeader(who){
+  return `<header><div class="header-inner">
       <div><div class="college">Aurora State College of Technology</div>
         <h1>BSIT Digital Prospectus</h1>
-        <div class="student">Student number: ${session.studentId}</div></div>
+        <div class="student">${esc(who)}</div></div>
       <button id="logout">Sign out</button>
-    </div></header>
-    <main class="wrap">
+    </div></header>`;
+}
+
+function showHome(){
+  if(state.role === "dean") renderDean(); else renderApp();
+}
+
+function requestCard(r){
+  const track = SPECIALIZATIONS[r.specialization];
+  return `<section class="request" data-id="${esc(r.student_id)}">
+    <div><b>${esc(r.full_name)}</b> <span class="sub">${esc(r.student_id)} · ${esc(r.block)}</span></div>
+    <div class="sub">Specialization: ${track ? track.label : "Not selected"}</div>
+    <div class="proofs">${proofView(r.certificate_path, "Certificate of ACT Graduation")}${proofView(r.award_path, "Award or certification proof")}</div>
+    <div class="review">
+      <input class="remarks" placeholder="Remarks (required when rejecting)" maxlength="200">
+      <button class="primary approve">Approve</button>
+      <button class="reject">Reject</button>
+    </div></section>`;
+}
+
+async function renderDean(){
+  $("app").innerHTML = pageHeader("Dean: " + session.studentId) + `<main class="wrap">
+    <div class="dean-head"><h2>ACT requirements waiting for verification</h2><button id="dean-refresh">Refresh</button></div>
+    <div id="dean-list">Loading...</div></main>`;
+  $("logout").onclick = logout;
+  $("dean-refresh").onclick = renderDean;
+
+  try{
+    const data = await api("dean_pending.php");
+    const list = $("dean-list");
+    list.innerHTML = data.requests.length ? data.requests.map(requestCard).join("") : "<p>No pending requests.</p>";
+    list.querySelectorAll(".request").forEach(card => {
+      const decide = async decision => {
+        const remarks = card.querySelector(".remarks").value.trim();
+        if(decision === "rejected" && !remarks){ alert("Write a remark so the student knows what to fix."); return; }
+        try{
+          await post("dean_review.php", { student_id: card.dataset.id, decision, remarks });
+          renderDean();
+        }catch(err){ alert("Could not save: " + err.message); }
+      };
+      card.querySelector(".approve").onclick = () => decide("approved");
+      card.querySelector(".reject").onclick = () => decide("rejected");
+    });
+  }catch(err){
+    $("dean-list").textContent = "Could not load the requests: " + err.message;
+  }
+}
+
+function renderApp(){
+  $("app").innerHTML = pageHeader(`Student number: ${session.studentId}`) + `<main class="wrap">
       <nav class="stepper" id="stepper" aria-label="Prospectus sections"></nav>
-      <p class="grade-note">Type your grade for each course: 1.00 to 3.00 in 0.25 steps, 4.00, 5.00, INC or DRP. Grades save when you press Enter or Tab. Clear the box to remove a grade.</p>
+      <p class="grade-note">Type your grade for each course: 1.00 to 3.00 in 0.25 steps, 4.00, 5.00, INC or DRP. Grades save when you press Enter or Tab. Clear the box to remove a grade. A course stays locked until its pre-requisites are passed.</p>
       <div class="grade-msg" id="grade-msg" role="alert"></div>
       <div id="panels"></div>
     </main>`;
@@ -521,7 +673,7 @@ function renderApp(){
 
 (async function start(){
   if(session.studentId){
-    try{ await loadProspectus(); renderApp(); return; }catch(e){ /* not signed in, show login */ }
+    try{ await loadProspectus(); showHome(); return; }catch(e){}
   }
   renderLogin();
 })();
